@@ -68,7 +68,7 @@ export function WhyRegister() {
           <Reveal delay={0.2}>
             <div className="relative mx-auto max-w-sm overflow-hidden rounded-2xl border border-brand-blue/30 bg-panel p-5 shadow-[0_0_60px_-15px_rgba(59,123,246,0.35)]">
               <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(59,123,246,0.15),transparent_70%)]" />
-              <div className="relative mb-5 flex items-center gap-2 text-brand-white">
+              <div className="relative mb-5 flex items-center gap-2 text-white">
                 <p className="font-label text-lg font-bold uppercase m-auto">Leaderboard</p>
               </div>
 
@@ -80,7 +80,7 @@ export function WhyRegister() {
                 className="relative mb-4 flex items-center justify-between rounded-lg border border-brand-yellow/40 bg-brand-yellow/[0.07] px-4 py-3"
               >
                 <div className="flex flex-col items-center justify-center w-full">
-                  <UserStar className="size-15 text-brand-yellow" />
+                  <UserStar className="size-4 text-brand-yellow" />
                   <p className="font-label text-[11px] font-bold uppercase">
                     #01 · Player Name
                   </p>
@@ -100,12 +100,24 @@ export function WhyRegister() {
                   >
                     <div className="flex items-center gap-3">
                       <span className="font-label text-xs font-bold text-white/40">{p.rank}</span>
-                      <User className={(p.rank==2 || p.rank==3) ? "size-4 text-muted-foreground border bg-brand-blue rounded-full" : "size-3.5 text-brand-yellow border rounded-full"}/>
+                      <User
+                        className={
+                          p.rank === '02' || p.rank === '03'
+                            ? 'size-4 text-brand-blue/90 border bg-brand-blue/10 rounded-full'
+                            : 'size-3.5 text-brand-yellow border border-brand-yellow/40 rounded-full'
+                        }
+                      />
                       <span className="text-white/80">{p.name}</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <span className="font-heading text-sm font-bold">{p.score}</span>
-                      <Medal className={(p.rank==2 || p.rank==3) ? "size-4 text-brand-blue" : "size-4 text-brand-red"} />
+                      <Medal
+                        className={
+                          p.rank === '02' || p.rank === '03'
+                            ? 'size-4 text-brand-blue'
+                            : 'size-4 text-brand-red'
+                        }
+                      />
                     </div>
                   </motion.div>
                 ))}
